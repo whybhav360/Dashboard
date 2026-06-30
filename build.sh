@@ -6,18 +6,17 @@ set -e
 # Clone Flutter if it doesn't exist
 if [ ! -d "flutter" ]; then
   echo "Installing Flutter SDK..."
-  git clone https://github.com/flutter/flutter.git -b stable
+  git clone https://github.com/flutter/flutter.git -b stable --depth 1
 fi
 
 # Add Flutter to path
 export PATH="$PATH:`pwd`/flutter/bin"
 
-# Upgrade Flutter and check version
-flutter upgrade
-flutter doctor
+# Enable web support
+flutter config --enable-web
 
 # Build for web
 echo "Building Flutter Web..."
-flutter build web --release --web-renderer html
+flutter build web --release
 
 echo "Build complete!"
